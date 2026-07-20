@@ -70,7 +70,7 @@ def main():
         clf = pickle.load(f)
 
     # 2. Load the evaluation metadata
-    csv_path = os.path.join(args.data_dir, "pauses.csv")
+    csv_path = os.path.join(args.data_dir, "labels.csv")
     df = pd.read_csv(csv_path)
     
     predictions = []
@@ -78,7 +78,7 @@ def main():
     # 3. Iterate through unseen data and predict
     print(f"Processing {len(df)} pauses from {args.data_dir}...")
     for idx, row in df.iterrows():
-        audio_path = os.path.join(args.data_dir, "audio", row['audio_file'])
+        audio_path = os.path.join(args.data_dir, row['audio_file'])
         
         # Load audio up to the pause
         try:
@@ -100,11 +100,11 @@ def main():
         predictions.append(prob)
 
     # 4. Save predictions
-    df['prediction'] = predictions
-    # Save only the required columns for score.py
-    out_df = df[['audio_file', 'pause_start', 'prediction']]
-    out_df.to_csv(args.out, index=False)
-    print(f"Wrote {len(out_df)} predictions -> {args.out}")
+    df['p_eot'] = predictions
+    
+    # Save the entire dataframe to ensure turn_id and pause_index are kept!
+    df.to_csv(args.out, index=False)
+    print(f"Wrote {len(df)} predictions -> {args.out}")
 
 if __name__ == "__main__":
     main()

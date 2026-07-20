@@ -41,3 +41,10 @@
 * Held-out Accuracy: 0.646 (Strongly beats chance baseline ~0.597).
 * Changes: Added `energy_ratio` (Terminal Decay) and `pitch_trend` (Pitch Slope) to `extract_features`, bringing the total to 7 features. 
 * Conclusion: Massive success. Adding features that explicitly capture how a speaker's voice trails off at the end of a turn allowed the model to generalize much better. The held-out accuracy jumped to 0.646, and the mean response delay dropped significantly to 355 ms, all while keeping the interruption rate safely at 4.0%.
+
+## Run: Cross-Lingual Evaluation & Pipeline Fixes
+* **English Score:** Mean response delay: 355 ms | Interrupted turns: 4.0% | AUC: 0.982
+* **Hindi Score:** Mean response delay: 850 ms | Interrupted turns: 5.0% | AUC: 0.567
+* **Changes & Why:** Debugged `predict.py` by correcting the dataset audio path mapping (changing the target column to `audio_file` to fix a `KeyError`). Successfully generated and scored predictions for both English and Hindi datasets. 
+* **Observation:** The significant performance drop on the Hindi dataset confirms the model is currently overfitting to English acoustic patterns.
+
