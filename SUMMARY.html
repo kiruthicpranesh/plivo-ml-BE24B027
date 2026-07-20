@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EOT Detection - Project Summary</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1,
+        h2 {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .metrics-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .warning {
+            color: #856404;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Voice Agent End-of-Turn (EOT) Detection</h1>
+    <p>A machine learning pipeline utilizing prosodic features to accurately detect conversational turn-taking,
+        minimizing agent response latency while strictly limiting user interruptions[cite: 2, 6].</p>
+
+    <h2>System Architecture</h2>
+    <ul>
+        <li><strong><code>baseline.py</code></strong>: The silence-only VAD baseline representing naive
+            endpointing[cite: 3].</li>
+        <li><strong><code>features.py</code></strong>: Low-level utilities for audio framing, dB energy extraction, and
+            autocorrelation F0 contouring[cite: 4].</li>
+        <li><strong><code>train.py</code> & <code>predict.py</code></strong>: A dual-script pipeline extracting 7
+            engineered features (energy variance, pitch slope, terminal decay, etc.) feeding into a constrained Random
+            Forest Classifier[cite: 5, 7].</li>
+        <li><strong><code>score.py</code></strong>: The policy simulator evaluating model performance over threshold
+            sweeps with a strict ≤ 5% interruption budget[cite: 6].</li>
+    </ul>
+
+    <h2>Current Performance Metrics</h2>
+    <div class="metrics-card">
+        <h3>English Dataset (Validation)</h3>
+        <div class="metric-row">
+            <span class="metric-label">Mean Response Delay:</span>
+            <span>355 ms[cite: 2]</span>
+        </div>
+        <div class="metric-row">
+            <span class="metric-label">Interrupted Turns:</span>
+            <span>4.0%[cite: 2]</span>
+        </div>
+        <div class="metric-row">
+            <span class="metric-label">AUC:</span>
+            <span>0.982[cite: 2]</span>
+        </div>
+    </div>
+
+    <div class="metrics-card">
+        <h3>Hindi Dataset (Cross-Lingual Test)</h3>
+        <div class="metric-row">
+            <span class="metric-label">Mean Response Delay:</span>
+            <span>850 ms[cite: 2]</span>
+        </div>
+        <div class="metric-row">
+            <span class="metric-label">Interrupted Turns:</span>
+            <span>5.0%[cite: 2]</span>
+        </div>
+        <div class="metric-row">
+            <span class="metric-label">AUC:</span>
+            <span>0.567[cite: 2]</span>
+        </div>
+    </div>
+
+    <div class="warning">
+        <strong>Current Priority:</strong> The model shows strong performance on English data but significant
+        degradation on Hindi data[cite: 2]. Efforts are required to ensure feature normalization makes the prosodic cues
+        (pitch, energy) language-agnostic rather than memorizing English-specific patterns.
+    </div>
+
+</body>
+
+</html>
